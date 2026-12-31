@@ -1,7 +1,11 @@
 {
   "version": "package.json",
   "setup": "npm ci --ignore-scripts",
-  "check": ["npm run lint", "npm run check:package"],
+  "check": [
+    "npm run lint",
+    "npm run check:package",
+    "npm install --no-save --ignore-scripts fastify@5.0.0 && npx --no-install vitest run test"
+  ],
   "test": {
     "run": "npm test",
     "on": [
